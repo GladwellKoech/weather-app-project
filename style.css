@@ -1,0 +1,141 @@
+ *{ box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Times New Roman', Times, serif;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--text);
+  transition: background 0.5s;
+}
+h1{
+    text-align: center;
+    color: #eee;
+}
+.hidden {
+  display: none !important;
+}
+
+:root {
+  --card-bg: rgba(255,255,255,0.9);
+  --text: rgb(49, 46, 46);
+  --btn: #4a90e2;
+}
+body.dark {
+  --card-bg: #1e1e2e;
+  --text: white;
+  --btn:plum;
+}
+
+/* Background changes by condition */
+body.sunny { background: linear-gradient(#ffd76e, #ff9a3d); }
+body.cloudy { background: linear-gradient(#aeb6c2, #6e7b8b); }
+body.rainy { background: linear-gradient(#4e6e8e, #2c3e50); }
+body.night { background: linear-gradient(#0f2027, #203a43); }
+
+.container { 
+     width: 100%;
+     max-width: 600px; 
+    }
+header { display: flex;
+     justify-content: space-between;
+      align-items: center;
+       margin-bottom: 20px;
+      gap: 10px; 
+    }
+
+.card, .search-section {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  transition: opacity 0.4s;
+  animation: fadeIn 0.4s ease;
+}
+/*defining FadeIn*/
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.search-row { 
+    display: flex; 
+    gap: 10px; }
+input {
+  flex: 1;
+   padding: 12px; 
+   border-radius: 8px;
+  border: 1px solid #ccc;
+   font-size: 16px;
+}
+input:focus { outline: 2px solid #4a90e2; }
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--btn);
+  color: var(--btn-text); 
+  cursor: pointer;
+  font-size: 15px;
+  transition: filter 0.2s;
+}
+
+button:hover{
+     filter: brightness(1.1);
+}
+
+button:disabled { cursor: not-allowed; }
+button:focus { outline: 2px solid #222; }
+
+#locationBtn { 
+    width: 100%; 
+    margin-top: 10px;
+     background: #2ecc71;
+     }
+#recentSearches { 
+    display: flex; 
+    gap: 8px; 
+    flex-wrap: wrap;
+     margin-top: 12px;
+     }
+.recent-btn {
+     background: #eee;
+     color: #222;
+      padding: 6px 12px;
+       font-size: 13px;
+     }
+
+.big-temp { 
+    font-size: 56px;
+     text-align: center;
+      margin: 10px 0;
+     }
+.details { 
+    display: flex;
+     flex-wrap: wrap;
+      gap: 10px; 
+      justify-content: center; 
+    }
+.details p {
+     background: rgba(0,0,0,0.06);
+     padding: 8px 12px;
+      border-radius: 8px;
+     }
+
+.forecast-grid { display: grid;
+     grid-template-columns: repeat(7, 1fr); 
+     gap: 10px; }
+.forecast-card {
+  background: var(--card-bg);
+   padding: 12px 5px;
+  border-radius: 10px; 
+  text-align: center;
+}
+.forecast-card:hover { transform: translateY(-3px); }

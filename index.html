@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+     <link rel="stylesheet" href="style.css">
+     <!--font font-awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Weather now <i class="fa-solid fa-cloud-sun-rain"></i></h1>
+    <div class="headerbuttons">
+    <button id="unitBtn">°C / °F</button>
+   <div class="dark"><button id="themeBtn"><i class="fa-solid fa-moon"></i></button></div>
+</div>
+</header>
+<!--search section-->
+ <section class="search-section">
+    <div class="search-row">
+        <input type="text" id="cityInput" placeholder="Enter city name... e.g. Nairobi">
+        <button id="searchBtn">Search</button>
+      </div>
+      <button id="locationBtn"><i class="fa-solid fa-map-pin"></i> Use my location</button>
+      <div id="recentSearches"></div>
+ </section>
+
+       <!-- STATUS -->
+    <p id="loading" class="hidden">
+      <span class="spinner"></span> Loading weather...
+    </p>
+    <p id="errorMsg" class="error hidden"></p>
+     
+      <!-- CURRENT WEATHER -->
+    <section id="currentCard" class="card hidden">
+      <h2 id="cityName">-</h2>
+      <p id="condition">-</p>
+      <div class="big-temp">
+        <span id="weatherIcon"><i class="fa-solid fa-sun"></i></span>
+        <span id="temp">--°</span>
+      </div>
+      <div class="details">
+        <p>Feels like: <span id="feelsLike">-</span></p>
+        <p>Humidity: <span id="humidity">-</span></p>
+        <p>Wind: <span id="wind">-</span></p>
+        <p>Sunrise: <span id="sunrise">-</span></p>
+        <p>Sunset: <span id="sunset">-</span></p>
+      </div>
+    </section>
+
+    
+    <!-- FORECAST -->
+      <section id="forecastSection" class="hidden">
+      <h3>7-Day Forecast</h3>
+      <div id="forecast" class="forecast-grid"></div>
+    </section>
+
+    <footer>Data from Open-Meteo</footer>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
