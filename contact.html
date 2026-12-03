@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cloudy"> <!--naming it this class so that it can have a background colout-->
+  <div class="container">
+
+    <header>
+      <h1>Contact</h1>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Weather</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>Contact Us</h2>
+      <p>Have a question, found a bug or got an idea? We'd love to hear from you.</p>
+
+      <ul class="contact-list">
+        <li><strong>Email:</strong> <a href="mailto:weatherapprun@outlook.com">weatherapprun@outlook.com</a></li>
+        <li><strong>Location:</strong> Nairobi, Kenya</li>
+
+      </ul>
+
+      <!-- This form opens the visitor's email app. It does not send by itself. -->
+      <form class="contact-form" action="mailto:youremail@example.com" method="post" enctype="text/plain">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+
+        <label for="email">Your email</label>
+        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <footer class="site-footer">
+      <p>© 2026 Weather App. Weather data by Open-Meteo.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

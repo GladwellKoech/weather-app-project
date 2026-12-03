@@ -12,7 +12,7 @@ const forecastEl = document.getElementById("forecast");
 const recentEl = document.getElementById("recentSearches");
 
 
-// State - saved in localStorage
+// State - saved in localStorage, STORES INFO SINCE RIGHT NOW THERE'S NO DATABASE
 let unit = localStorage.getItem("unit") || "celsius";
 let lastWeatherData = null;
 let lastCity = null;
@@ -53,7 +53,7 @@ const setLoading = (isLoading) => {
     locationBtn.disabled = isLoading;
 };
 
-// DATA FETCHING
+// DATA FETCHING of cities from an API
 const getCoords = async (city) => {
     const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`);
     if (!res.ok) throw new Error("Network error - could not reach server");
@@ -62,7 +62,7 @@ const getCoords = async (city) => {
     console.log("Coords for", city, data.results[0]);
     return data.results[0];
 };
-
+//fetching data from a weather API
 const getWeather = async (lat, lon) => {
     const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto`);
     if (!res.ok) throw new Error("Weather API failed");
